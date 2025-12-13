@@ -1,0 +1,215 @@
+:root {
+    --bg-color: #0d1117;
+    --text-color: #ffffff;
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --glass-hover: rgba(255, 255, 255, 0.15);
+    
+    /* Category Colors - Neon Palette */
+    --c-alkali: #ff6b6b;
+    --c-alkaline-earth: #ff9f43;
+    --c-transition: #feca57;
+    --c-post-transition: #1dd1a1;
+    --c-metalloid: #00d2d3;
+    --c-polyatomic: #54a0ff;
+    --c-diatomic: #2e86de;
+    --c-noble: #5f27cd;
+    --c-lanthanide: #c8d6e5; /* Silver/White-ish */
+    --c-actinide: #8395a7;
+    --c-unknown: #576574;
+}
+
+body {
+    background-color: var(--bg-color);
+    background-image: radial-gradient(circle at 50% 50%, #1a202c 0%, #0d1117 100%);
+    color: var(--text-color);
+    font-family: 'Outfit', sans-serif;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow-x: auto;
+}
+
+.container {
+    padding: 2rem;
+    max-width: 1400px;
+}
+
+h1 {
+    text-align: center;
+    font-weight: 300;
+    margin-bottom: 2rem;
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px rgba(255,255,255,0.3);
+}
+
+.periodic-table {
+    display: grid;
+    grid-template-columns: repeat(18, 1fr);
+    gap: 8px;
+    position: relative;
+    padding-bottom: 60px; /* Space for Lanthanides/Actinides visual separation if needed */
+}
+
+.element {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 8px;
+    padding: 8px 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    position: relative;
+    aspect-ratio: 5/6;
+    animation: fadeIn 0.5s ease-out backwards;
+    animation-delay: calc(var(--animation-order) * 5ms);
+}
+
+.element:hover {
+    transform: scale(1.15) translateZ(0);
+    z-index: 10;
+    border-color: rgba(255,255,255,0.5);
+    background: var(--glass-hover);
+    box-shadow: 0 0 15px rgba(255,255,255,0.2);
+}
+
+.number {
+    font-size: 0.7rem;
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    opacity: 0.7;
+}
+
+.symbol {
+    font-size: 1.4rem;
+    font-weight: 600;
+    background: -webkit-linear-gradient(45deg, #fff, #ddd);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.name {
+    font-size: 0.55rem;
+    text-align: center;
+    margin-top: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 100%;
+}
+
+.mass {
+    display: none; /* Hidden on grid, shown in modal */
+}
+
+/* Category Coloring (Borders/Glows) */
+.category-alkali-metal { border-bottom: 3px solid var(--c-alkali); }
+.category-alkaline-earth-metal { border-bottom: 3px solid var(--c-alkaline-earth); }
+.category-transition-metal { border-bottom: 3px solid var(--c-transition); }
+.category-post-transition-metal { border-bottom: 3px solid var(--c-post-transition); }
+.category-metalloid { border-bottom: 3px solid var(--c-metalloid); }
+.category-polyatomic-nonmetal { border-bottom: 3px solid var(--c-polyatomic); }
+.category-diatomic-nonmetal { border-bottom: 3px solid var(--c-diatomic); }
+.category-noble-gas { border-bottom: 3px solid var(--c-noble); }
+.category-lanthanide { border-bottom: 3px solid var(--c-lanthanide); }
+.category-actinide { border-bottom: 3px solid var(--c-actinide); }
+.category-unknown { border-bottom: 3px solid var(--c-unknown); }
+
+.element:hover.category-alkali-metal { box-shadow: 0 0 15px var(--c-alkali); }
+.element:hover.category-alkaline-earth-metal { box-shadow: 0 0 15px var(--c-alkaline-earth); }
+.element:hover.category-transition-metal { box-shadow: 0 0 15px var(--c-transition); }
+/* ... add specific glows for all ... */
+/* Simplified hover glow for brevity - uses the bottom border color effectively */
+
+/* Placeholders */
+.placeholder-lanthanides, .placeholder-actinides {
+    grid-column: 3;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 0.8rem;
+    opacity: 0.5;
+    border: 1px dashed var(--glass-border);
+    border-radius: 8px;
+}
+.placeholder-lanthanides { grid-row: 6; }
+.placeholder-actinides { grid-row: 7; }
+
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 100;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.6);
+    backdrop-filter: blur(5px);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: #1e272e;
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 40px;
+    border-radius: 16px;
+    width: 300px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    animation: zoomIn 0.3s;
+}
+
+.close {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    color: #aaa;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+.close:hover { color: #fff; }
+
+.modal-symbol { font-size: 4rem; font-weight: bold; margin: 0; }
+.modal-number { font-size: 1.2rem; color: #aaa; margin-bottom: 10px; }
+.modal-name { font-size: 2rem; margin: 5px 0; }
+.modal-category { 
+    text-transform: uppercase; 
+    letter-spacing: 1px; 
+    font-size: 0.8rem; 
+    margin-bottom: 20px;
+    opacity: 0.8; 
+}
+.modal-mass { font-size: 1.1rem; }
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes zoomIn {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+/* Responsiveness */
+@media (max-width: 1000px) {
+    .periodic-table {
+        grid-template-columns: repeat(18, minmax(30px, 1fr));
+        overflow-x: scroll;
+        width: 100%;
+    }
+}
