@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,21 +8,48 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
 </head>
+
 <body>
     <div class="container">
         <h1>Periodic Table of Elements</h1>
         <div class="periodic-table">
+            <!-- Group Legends -->
+            {% for i in range(1, 19) %}
+            <div class="group-number" style="grid-column: {{ i }}; grid-row: 1;">{{ i }}</div>
+            {% endfor %}
+
+            <!-- Category Legend -->
+            <div class="legend-box">
+                <div class="legend-item"><span class="dot" style="background: var(--c-alkali)"></span>Alkali Metal</div>
+                <div class="legend-item"><span class="dot" style="background: var(--c-alkaline-earth)"></span>Alkaline
+                    Earth</div>
+                <div class="legend-item"><span class="dot" style="background: var(--c-transition)"></span>Transition
+                    Metal</div>
+                <div class="legend-item"><span class="dot"
+                        style="background: var(--c-post-transition)"></span>Post-Transition</div>
+                <div class="legend-item"><span class="dot" style="background: var(--c-metalloid)"></span>Metalloid</div>
+                <div class="legend-item"><span class="dot" style="background: var(--c-polyatomic)"></span>Polyatomic
+                    Nonmetal</div>
+                <div class="legend-item"><span class="dot" style="background: var(--c-diatomic)"></span>Diatomic
+                    Nonmetal</div>
+                <div class="legend-item"><span class="dot" style="background: var(--c-noble)"></span>Noble Gas</div>
+                <div class="legend-item"><span class="dot" style="background: var(--c-lanthanide)"></span>Lanthanide
+                </div>
+                <div class="legend-item"><span class="dot" style="background: var(--c-actinide)"></span>Actinide</div>
+                <div class="legend-item"><span class="dot" style="background: var(--c-unknown)"></span>Unknown</div>
+            </div>
+
             {% for element in elements %}
-            <div class="element category-{{ element.category|replace(' ', '-') }}" 
-                 style="grid-column: {{ element.x }}; grid-row: {{ element.y }}; --animation-order: {{ loop.index }};"
-                 onclick="showDetails('{{ element.name }}', '{{ element.symbol }}', '{{ element.number }}', '{{ element.mass }}', '{{ element.category }}')">
+            <div class="element category-{{ element.category|replace(' ', '-') }}"
+                style="grid-column: {{ element.x }}; grid-row: {{ element.y + 1 }}; --animation-order: {{ loop.index }};"
+                onclick="showDetails('{{ element.name }}', '{{ element.symbol }}', '{{ element.number }}', '{{ element.mass }}', '{{ element.category }}')">
                 <div class="number">{{ element.number }}</div>
                 <div class="symbol">{{ element.symbol }}</div>
                 <div class="name">{{ element.name }}</div>
                 <div class="mass">{{ element.mass }}</div>
             </div>
             {% endfor %}
-            
+
             <!-- Empty placeholders for Lanthanides/Actinides gap if needed, or handled via CSS grid gaps -->
             <div class="placeholder-lanthanides">57-71</div>
             <div class="placeholder-actinides">89-103</div>
@@ -38,4 +66,5 @@
 
     <script src="{{ url_for('static', filename='script.js') }}"></script>
 </body>
+
 </html>
